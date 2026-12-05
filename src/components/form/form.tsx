@@ -1,7 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import { FormEvent, useState } from "react";
 import { Button, Card } from "@/components";
 
 type FormResult = {
@@ -9,35 +8,8 @@ type FormResult = {
   success: boolean;
 } | null;
 
-type FormProps = {
-  ref?: React.RefObject<HTMLDivElement | null>;
-};
-
-export const Form = ({ ref }: FormProps) => {
+export const Form = () => {
   const [result, setResult] = useState<FormResult>(null);
-  const nameRef = useRef<HTMLDivElement>(null);
-  const emailRef = useRef<HTMLDivElement>(null);
-  const messageRef = useRef<HTMLDivElement>(null);
-  const btnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const elements = [
-      nameRef.current,
-      emailRef.current,
-      messageRef.current,
-      btnRef.current,
-    ];
-
-    gsap.set(elements, { opacity: 0, y: 30 });
-    gsap.to(elements, {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      ease: "power3.out",
-      stagger: 0.15,
-      delay: 0.3,
-    });
-  }, []);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,11 +35,11 @@ export const Form = ({ ref }: FormProps) => {
   };
 
   return (
-    <Card variant="form" ref={ref}>
+    <Card variant="form">
       <form onSubmit={onSubmit}>
         <input type="hidden" name="subject" value="Portfolio" />
 
-        <div ref={nameRef}>
+        <div>
           <label htmlFor="enter_name">
             Enter Your Name
           </label>
@@ -80,7 +52,7 @@ export const Form = ({ ref }: FormProps) => {
           />
         </div>
 
-        <div ref={emailRef}>
+        <div>
           <label htmlFor="enter_email">
             Enter Your Email
           </label>
@@ -93,7 +65,7 @@ export const Form = ({ ref }: FormProps) => {
           />
         </div>
 
-        <div ref={messageRef}>
+        <div>
           <label htmlFor="enter_text">
             Enter Your Text
           </label>
@@ -108,7 +80,6 @@ export const Form = ({ ref }: FormProps) => {
         <Button
           variant="send"
           type="submit"
-          ref={btnRef}
           data-text="Send Message"
         >
           Send Message

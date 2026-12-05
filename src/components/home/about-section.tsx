@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Splash from "@/assets/img/tag.png";
 import { Skills } from "../skills";
+import { TimelineSection } from "../timeline";
 
 export const AboutSection = () => {
   return (
@@ -13,6 +14,7 @@ export const AboutSection = () => {
       />
       <div className="relative z-10">
         <Skills />
+        <TimelineSection />
       </div>
     </article>
   );

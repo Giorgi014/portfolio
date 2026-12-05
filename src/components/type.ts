@@ -52,6 +52,7 @@ export type ProjectCategory =
 
 export type CategoryKey = "all" | ProjectCategory;
 
+// Project Type
 export type ProjectType = {
   id: number;
   img: StaticImageData | string;
@@ -62,12 +63,20 @@ export type ProjectType = {
   src: string;
 };
 
+// Category Type
 export type CategoryType = {
   id: number;
   category: CategoryKey;
 };
 
+// Categories Props
 export type CategoriesProps = {
   activeCategory: CategoryKey;
   onCategoryChange: (category: CategoryKey) => void;
+};
+
+// Experience
+export type Experience = {
+  company: string;
+  description: string;
 };

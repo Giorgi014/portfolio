@@ -1,75 +1,14 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { Form, Card } from "@/components";
 import Link from "next/link";
 import { links } from "./data";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const MOBILE_BREAKPOINT = 769;
 
 const Contact = () => {
-  const formRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement[]>([]);
-
-  useEffect(() => {
-    const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
-
-    gsap.fromTo(
-      formRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, ease: "power3.out", delay: 0.2 },
-    );
-
-    if (isMobile) {
-      cardsRef.current.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.15,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 95%",
-              scroller: "[data-scroll-container]",
-            },
-          },
-        );
-      });
-    } else {
-      gsap.set(cardsRef.current, { opacity: 0, y: 30 });
-      gsap.to(cardsRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        stagger: 0.25,
-        delay: 0.5,
-      });
-    }
-
-    return () => ScrollTrigger.getAll().forEach((st) => st.kill());
-  }, []);
-
   return (
     <article>
-      <Form ref={formRef} />
+      <Form />
       <section>
-        {links.map((item, index) => (
-          <Card
-            key={item.id}
-            variant="link"
-            ref={(el) => {
-              if (el) cardsRef.current[index] = el;
-            }}
-          >
+        {links.map((item) => (
+          <Card key={item.id} variant="link">
             <h2>{item.header}</h2>
             <Link
               href={item.href}
