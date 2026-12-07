@@ -22,7 +22,8 @@
       "@/*": ["./src/*"],
       "@/assets": ["./src/assets"],
       "@/hooks/*": ["./src/app/hooks/*"],
-      "@/types": ["./src/components/type.ts"]
+      "@/types": ["./src/components/type.ts"],
+      "@/lib/*": ["./src/components/lib/*"]
     }
   },
   "include": [

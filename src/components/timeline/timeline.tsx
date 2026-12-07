@@ -1,14 +1,10 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 import { TimelineItem } from "./timeline-item";
 import type { Experience } from "../type";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export const TimelineSection = () => {
   const t = useTranslations("about");

@@ -1,8 +1,7 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
 import { SkillsCarousel } from "./skills-carousel";
-import { gsap } from "gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useRef } from "react";
 
 export const Skills = () => {
@@ -25,6 +24,7 @@ export const Skills = () => {
       },
     );
   });
+
   return (
     <div className="relative w-full">
       <h2

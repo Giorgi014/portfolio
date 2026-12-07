@@ -1,113 +1,95 @@
-import {
-  CyberSite,
-  GuessNumber,
-  OaklineStudio,
-  PigGame,
-  RegForm,
-  Road,
-  Stygar,
-  TextAnimation,
-  VeldStudio,
-  Void,
-} from "@/assets/img/websites";
-import type { ProjectType } from "@/types";
+"use client";
 
-export const projects: ProjectType[] = [
-  {
-    id: 0,
-    img: CyberSite,
-    project: "PRJ_01",
-    key: "prj_01",
-    category: "e-commerce",
-    technologies: ["React", "SCSS", "JavaScript", "Vite", "Vercel"],
-    src: "https://10x-final-project.vercel.app/",
-  },
-  {
-    id: 2,
-    img: TextAnimation,
-    project: "PRJ_03",
-    key: "prj_03",
-    category: "creative",
-    technologies: ["HTML", "CSS", "JavaScript", "Vercel"],
-    src: "https://text-animation-nu.vercel.app/",
-  },
-  {
-    id: 3,
-    img: RegForm,
-    project: "PRJ_04",
-    key: "prj_04",
-    category: "creative",
-    technologies: ["HTML", "CSS", "Vercel"],
-    src: "https://login-form-ten-sandy.vercel.app/",
-  },
-  {
-    id: 5,
-    img: GuessNumber,
-    project: "PRJ_06",
-    key: "prj_06",
-    category: "game",
-    technologies: ["HTML", "SCSS", "JavaScript", "Jest", "Vercel"],
-    src: "https://guess-number-one-wine.vercel.app/",
-  },
-  {
-    id: 6,
-    img: PigGame,
-    project: "PRJ_07",
-    key: "prj_07",
-    category: "game",
-    technologies: ["React", "Vite", "TypeScript", "TailwindCSS", "Vercel"],
-    src: "https://pig-game-ts.vercel.app/",
-  },
-  {
-    id: 7,
-    img: Road,
-    project: "PRJ_08",
-    key: "prj_08",
-    category: "e-commerce",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP"],
-    src: "https://road-eight-dusky.vercel.app/",
-  },
-  {
-    id: 8,
-    img: Stygar,
-    project: "PRJ_09",
-    key: "prj_09",
-    category: "web",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP"],
-    src: "https://final-project-ebon-seven.vercel.app/",
-  },
-  {
-    id: 9,
-    img: OaklineStudio,
-    project: "PRJ_10",
-    key: "prj_10",
-    category: "web",
-    technologies: [],
-    src: "https://project-oakline-studio.netlify.app/",
-  },
-  {
-    id: 10,
-    img: VeldStudio,
-    project: "PRJ_11",
-    key: "prj_11",
-    category: "web",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "React Router",
-      "GSAP",
-    ],
-    src: "https://project-veld-studio.netlify.app/",
-  },
-  {
-    id: 11,
-    img: Void,
-    project: "PRJ_12",
-    key: "prj_12",
-    category: "e-commerce",
-    technologies: [],
-    src: "https://void-xi-orcin.vercel.app/",
-  },
-];
+import Image from "next/image";
+import Splash from "@/assets/img/tag.png";
+import { useTranslations } from "next-intl";
+import { useRef } from "react";
+import { projectsInfo } from "./projects-info";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { ProjectsLoop } from "./projects-loop";
+import { Down } from "@/assets/img/icons";
+
+const Projects = () => {
+  const t = useTranslations("projects");
+  const sectionTitleRef = useRef<HTMLHeadingElement>(null);
+  const iconsRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const icons = iconsRef.current?.children;
+    if (!icons) return;
+
+    gsap.fromTo(
+      sectionTitleRef.current,
+      { x: -70, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        ease: "power3.inOut",
+        scrollTrigger: {
+          trigger: sectionTitleRef.current,
+          start: "top 90%",
+          end: "top 50%",
+          scrub: 2.5,
+        },
+      },
+    );
+
+    gsap
+      .timeline({ repeat: -1, repeatDelay: 0.6 })
+      .fromTo(
+        icons,
+        { y: -40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          stagger: { each: 0.25, from: "end" },
+        },
+      )
+      .to(
+        icons,
+        {
+          opacity: 0,
+          duration: 0.4,
+          ease: "power1.in",
+          stagger: { each: 0.2, from: "end" },
+        },
+        "+=0.4",
+      );
+  });
+
+  return (
+    <main>
+      <div className="relative isolate z-10 flex min-h-svh w-full flex-col items-center justify-center overflow-hidden bg-black bg-(image:--hero-background) px-5 py-12 text-center text-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 [clip-path:inset(0_round_0_0_50px_50px)]"
+        >
+          <Image
+            src={Splash}
+            alt=""
+            className="fixed inset-0 h-svh w-[clamp(90%,calc(100%-(100vw-640px)/5),100%)] select-none object-cover object-center opacity-40 blur-[2px] mix-blend-screen"
+          />
+        </div>
+        <h2
+          ref={sectionTitleRef}
+          className="max-w-full text-[clamp(3rem,7vw,7rem)] mb-10 leading-[0.85] font-league-spartan-black tracking-tight text-white drop-shadow-[0_0_24px_#ffffff40]"
+        >
+          {t("title")}
+        </h2>
+        <div
+          ref={iconsRef}
+          aria-hidden="true"
+          className="flex flex-col items-center"
+        >
+          <Down className="size-20" />
+          <Down className="-mt-10 size-20" />
+        </div>
+      </div>
+      <ProjectsLoop projects={projectsInfo} />
+    </main>
+  );
+};
+
+export default Projects;

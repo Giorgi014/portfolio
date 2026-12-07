@@ -1,10 +1,9 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
 import { useLocale } from "next-intl";
 import { useRef } from "react";
 import type { Experience } from "../type";
-import { gsap } from "gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export const TimelineItem = ({ company, description }: Experience) => {
   const locale = useLocale();
