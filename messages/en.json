@@ -33,20 +33,6 @@
       "title": "Skills"
     },
     "bio": "I'm Giorgi, a Front-End Developer based in Georgia. I specialize in building responsive, user-focused interfaces using React, TypeScript, and Next.js, with a strong eye for clean, maintainable code. My focus is on turning ideas into polished, interactive experiences from real-time platform features to creative, visually engaging projects like 3D scenes and interactive games.",
-    "experience": {
-      "skillwill": {
-        "company": "Front-End Mentor — Skillwill (College) | 2026 – Present",
-        "description": "Mentor students in mastering modern Front-End technologies, leading practical workshops and guiding them through building real-world web projects. Conduct code reviews, share industry best practices (Clean Code, Git/GitHub, Deployment), and provide ongoing technical support at every stage of their learning journey."
-      },
-      "damble": {
-        "company": "Front-End Developer (Internship) — DAMBLE (Online Crypto Casino) | 2025 – 2026",
-        "description": "Developed and maintained core Front-End features for a live production online crypto casino platform using Next.js. Translated UI designs into clean, modular, reusable components with high precision, integrated real-time Back-End APIs, resolved UI bugs while optimizing page load performance, and ensured seamless cross-browser and responsive compatibility across desktop and mobile devices."
-      },
-      "webcanvas": {
-        "company": "Front-End Developer — WebCanvas (Startup/Internship) | 2024 – 2025",
-        "description": "Contributed to building and scaling the Front-End of a web application in a fast-paced startup environment. Developed modern, responsive user interfaces, implemented interactive features, and collaborated closely with the team on rapid product iterations and UI/UX refinements."
-      }
-    },
     "status": "ALWAYS AVAILABLE FOR NEW CHALLENGES",
     "subtitle": "Equipped technologies",
     "title": "ABOUT"
@@ -156,5 +142,58 @@
     "title": "PROJECTS",
     "view_project": "view project"
   },
-  "content": "Experiece"
+  "timeline": {
+    "experience": {
+      "title": "Experience",
+      "items": {
+        "skillwill": {
+          "title": "Front-End Mentor — Skillwill (College)",
+          "period": "2026 – Present",
+          "description": "Mentor students in mastering modern Front-End technologies, leading practical workshops and guiding them through building real-world web projects. Conduct code reviews, share industry best practices (Clean Code, Git/GitHub, Deployment), and provide ongoing technical support at every stage of their learning journey."
+        },
+        "damble": {
+          "title": "Front-End Developer (Internship) — DAMBLE (Online Crypto Casino)",
+          "period": "2025 – 2026",
+          "description": "Developed and maintained core Front-End features for a live production online crypto casino platform using Next.js. Translated UI designs into clean, modular, reusable components with high precision, integrated real-time Back-End APIs, resolved UI bugs while optimizing page load performance, and ensured seamless cross-browser and responsive compatibility across desktop and mobile devices."
+        },
+        "webcanvas": {
+          "title": "Front-End Developer — WebCanvas (Startup/Internship)",
+          "period": "2024 – 2025",
+          "description": "Contributed to building and scaling the Front-End of a web application in a fast-paced startup environment. Developed modern, responsive user interfaces, implemented interactive features, and collaborated closely with the team on rapid product iterations and UI/UX refinements."
+        }
+      }
+    },
+    "education": {
+      "title": "Education",
+      "items": {
+        "skillwill_fullstack": {
+          "title": "Full-Stack Development — Skillwill",
+          "period": "2026 – Present",
+          "description": "Currently pursuing an intensive Full-Stack Development program covering web, mobile, desktop, and back-end engineering. Building cross-platform and server-side applications using HTML, CSS, JavaScript, Node.js, Python, C++, MySQL, React Native, Electron.js, and Git/GitHub."
+        },
+        "skillwill_frontend": {
+          "title": "Front-End Development — Skillwill",
+          "period": "2025 – 2026",
+          "description": "Completed an 11-month Front-End Development program focused on building scalable, production-ready web applications. Consolidated advanced skills in React, TypeScript, JavaScript, Tailwind CSS, SCSS, HTML, and CSS, translating Figma designs into clean, responsive interfaces with collaborative Git/GitHub workflows."
+        },
+        "tenx": {
+          "title": "Front-End Development — 10x",
+          "period": "2024 – 2025",
+          "description": "Completed a 10-month Front-End Development course, advancing core skills in HTML, CSS, JavaScript, React, Figma, and Git/GitHub while expanding into TypeScript, Tailwind CSS, SCSS, and unit testing with Jest through real-world projects."
+        },
+        "next_step": {
+          "title": "Front-End Development — Next Step Academy",
+          "period": "2024",
+          "description": "Completed a 6-month Front-End Development course establishing a strong foundation in HTML, CSS, JavaScript, and React. Learned to build responsive user interfaces from Figma designs and manage codebases using Git and GitHub."
+        }
+      }
+    }
+  },
+  "wipModal": {
+    "badge": "V3.0 // IN PROGRESS",
+    "title": "Work in Progress",
+    "description": "This portfolio is currently undergoing an active redesign and development update. Some sections, styles, and interactive features are still being refined — feel free to look around while construction continues.",
+    "action": "Continue Exploring",
+    "closeLabel": "Close modal"
+  }
 }

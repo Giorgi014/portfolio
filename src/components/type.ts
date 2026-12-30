@@ -75,8 +75,21 @@ export type CategoriesProps = {
   onCategoryChange: (category: CategoryKey) => void;
 };
 
-// Experience
-export type Experience = {
-  company: string;
+export type TimelineVariant = "experience" | "education";
+
+export type TimelineEntry = {
+  id?: string;
+  title: string;
+  subtitle?: string;
+  period?: string;
   description: string;
+};
+
+export type TimelineProps = {
+  title: string;
+  items: TimelineEntry[];
+};
+
+export type TimelineSectionProps = {
+  variant?: TimelineVariant;
 };

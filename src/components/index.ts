@@ -6,6 +6,8 @@ export * from "./form";
 export * from "./header";
 export * from "./home";
 export * from "./loader";
+export * from "./modal";
 export * from "./projects";
 export * from "./skills";
+export * from "./timeline";
 export * from "./type";

@@ -1,1 +1,2 @@
-export { TimelineSection } from "./timeline";
+export { Timeline } from "./timeline";
+export { TimelineSection } from "./timeline-section";

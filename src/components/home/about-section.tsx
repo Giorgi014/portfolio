@@ -71,7 +71,7 @@ export const AboutSection = () => {
       />
       <div className="relative z-10">
         <Skills />
-        <TimelineSection />
+        <TimelineSection variant="experience" />
       </div>
       <section className="relative isolate z-10 mt-12 w-full overflow-hidden rounded-t-[50px] bg-black bg-(image:--hero-background) text-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)]">
         <div className="relative isolate flex min-h-svh w-full flex-col items-center justify-center px-5 py-12 text-center">

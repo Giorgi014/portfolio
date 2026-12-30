@@ -1,37 +1,20 @@
 "use client";
 
 import { gsap, useGSAP } from "@/lib/gsap";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useRef } from "react";
+import type { TimelineProps } from "@/types";
 import { TimelineItem } from "./timeline-item";
-import type { Experience } from "../type";
 
-export const TimelineSection = () => {
-  const t = useTranslations("about");
-  const rootT = useTranslations();
+export const Timeline = ({ title, items }: TimelineProps) => {
   const locale = useLocale();
+  const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const sectionTitleRef = useRef<HTMLHeadingElement>(null);
-  const experience: Record<string, Experience> = t.raw("experience");
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        lineRef.current,
-        { scaleY: 0, transformOrigin: "top center" },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: listRef.current,
-            start: "top 70%",
-            end: "bottom 70%",
-            scrub: 1.2,
-          },
-        },
-      );
-
       gsap.fromTo(
         sectionTitleRef.current,
         { x: -70, opacity: 0 },
@@ -47,17 +30,87 @@ export const TimelineSection = () => {
           },
         },
       );
+
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0, transformOrigin: "top center" },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: "top 70%",
+            end: "bottom 70%",
+            scrub: 1.2,
+          },
+        },
+      );
+
+      const itemElements = gsap.utils.toArray<HTMLElement>(
+        "[data-timeline-item]",
+        listRef.current,
+      );
+
+      itemElements.forEach((item) => {
+        const heading = item.querySelector<HTMLElement>(
+          "[data-timeline-heading]",
+        );
+        const description = item.querySelector<HTMLElement>(
+          "[data-timeline-description]",
+        );
+        const dot = item.querySelector<HTMLElement>("[data-timeline-dot]");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: item,
+            start: "top 90%",
+            end: "top 60%",
+            scrub: 1.2,
+          },
+        });
+
+        if (heading) {
+          tl.fromTo(
+            heading,
+            { opacity: 0, x: 70 },
+            { opacity: 1, x: 0, duration: 1, ease: "sine.out" },
+            0,
+          );
+        }
+
+        if (description) {
+          tl.fromTo(
+            description,
+            { opacity: 0, x: -70 },
+            { opacity: 1, x: 0, duration: 1, ease: "sine.out" },
+            0,
+          );
+        }
+
+        if (dot) {
+          tl.fromTo(
+            dot,
+            { scale: 0 },
+            { scale: 1, duration: 0.47, ease: "sine.inOut" },
+            0.4,
+          );
+        }
+      });
     },
-    { dependencies: [locale], revertOnUpdate: true },
+    {
+      scope: sectionRef,
+      dependencies: [locale, items.length],
+      revertOnUpdate: true,
+    },
   );
 
   return (
-    <section className="overflow-x-clip px-6 py-16 sm:px-8">
+    <section ref={sectionRef} className="overflow-x-clip px-6 py-16 sm:px-8">
       <h2
         ref={sectionTitleRef}
         className="w-full pb-16 text-center text-[clamp(3rem,13vw,9rem)] leading-[0.85] font-league-spartan-black tracking-tight text-black"
       >
-        {rootT("content")}
+        {title}
       </h2>
       <ol
         ref={listRef}
@@ -74,8 +127,8 @@ export const TimelineSection = () => {
           <span ref={lineRef} className="block size-full bg-dark-grey" />
         </span>
 
-        {Object.entries(experience).map(([key, entry]) => (
-          <TimelineItem key={key} {...entry} />
+        {items.map((entry, index) => (
+          <TimelineItem key={entry.id ?? index} {...entry} />
         ))}
       </ol>
     </section>
