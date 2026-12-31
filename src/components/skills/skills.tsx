@@ -1,29 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SkillsCarousel } from "./skills-carousel";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { useRef } from "react";
+import { useScrollReveal } from "@/hooks";
 
 export const Skills = () => {
-  const sectionTitleRef = useRef<HTMLHeadingElement>(null);
-
-  useGSAP(() => {
-    gsap.fromTo(
-      sectionTitleRef.current,
-      { x: -70, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        ease: "power3.inOut",
-        scrollTrigger: {
-          trigger: sectionTitleRef.current,
-          start: "top 90%",
-          end: "top 50%",
-          scrub: 2.5,
-        },
-      },
-    );
-  });
+  const t = useTranslations("about.arsenal");
+  const sectionTitleRef = useScrollReveal<HTMLHeadingElement>();
 
   return (
     <div className="relative w-full">
@@ -31,7 +14,7 @@ export const Skills = () => {
         ref={sectionTitleRef}
         className="w-full text-center text-[clamp(3rem,13vw,9rem)] leading-[0.85] font-league-spartan-black tracking-tight text-black"
       >
-        Skills
+        {t("title")}
       </h2>
       <SkillsCarousel />
     </div>

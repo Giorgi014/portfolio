@@ -1,8 +1,8 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { type ComponentProps, forwardRef, type ReactNode } from "react";
-import type { buttonProps } from "@/types";
+import type { ButtonProps } from "@/types";
 
-type ButtonVariant = NonNullable<buttonProps["variant"]>;
+type ButtonVariant = NonNullable<ButtonProps["variant"]>;
 
 type ButtonVariantStyles = {
   shadow: string;
@@ -51,7 +51,7 @@ const ButtonLayers = ({
   );
 };
 
-export const Button = forwardRef<HTMLButtonElement, buttonProps>(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ children, variant = "default", className, ...props }, ref) => (
     <button
       ref={ref}

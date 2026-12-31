@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { TimelineEntry, TimelineSectionProps } from "../type";
+import type { TimelineEntry, TimelineSectionProps } from "@/types";
 import { Timeline } from "./timeline";
 
 export const TimelineSection = ({

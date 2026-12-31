@@ -38,17 +38,18 @@
     "title": "ABOUT"
   },
   "contact": {
-    "email": "FREQUENCY",
-    "emailPh": "your@frequency.com",
-    "message": "TRANSMISSION",
-    "msgPh": "Compose your transmission...",
-    "name": "CALLSIGN",
-    "namePh": "Enter your callsign",
-    "send": "TRANSMIT SIGNAL",
-    "sending": "SIGNAL TRANSMITTING...",
-    "sent": "SIGNAL RECEIVED",
-    "subtitle": "Establish a secure communication channel",
-    "title": "MISSION CONTROL"
+    "email": "Email",
+    "emailPh": "you@example.com",
+    "error": "Something went wrong. Please try again.",
+    "message": "Message",
+    "msgPh": "How can I help?",
+    "name": "Name",
+    "namePh": "Your name",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "sent": "Message sent successfully!",
+    "subtitle": "Have a project or question? Let's get in touch.",
+    "title": "Contact"
   },
   "footer": {
     "rights": "All systems operational",
@@ -67,14 +68,17 @@
     "contact": "contact",
     "hero_about": "about",
     "name": "Giorgi014",
-    "profession": "font-end developer",
-    "read_more": "read_more",
+    "profession": "front-end developer",
+    "read_more": "read more",
     "view_projects": "view projects"
   },
   "nav": {
     "about": "ABOUT",
+    "ariaLabel": "Primary navigation",
+    "closeMenu": "Close navigation",
     "contact": "CONTACT",
     "home": "HOME",
+    "openMenu": "Open navigation",
     "projects": "PROJECTS",
     "sound": "SOUND"
   },
@@ -99,7 +103,7 @@
         "title": "Text Animation"
       },
       "prj_04": {
-        "category": "creative",
+        "category": "utility",
         "description": "Login Form is a styled login and sign-up UI built with pure HTML and CSS. Focuses on clean form design and layout without any frameworks.",
         "title": "Login Form"
       },

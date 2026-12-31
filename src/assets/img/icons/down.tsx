@@ -1,4 +1,4 @@
-import type { IconProps } from "@/components";
+import type { IconProps } from "@/types";
 
 export const Down = ({
   size = 20,

@@ -1,6 +1,6 @@
-import type { headerType } from "@/types";
+import type { HeaderType } from "@/types";
 
-export const navigation: headerType[] = [
+export const navigation: HeaderType[] = [
   {
     id: 1,
     key: "home",

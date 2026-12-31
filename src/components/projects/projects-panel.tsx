@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useScrollReveal } from "@/hooks";
 import type { ProjectType } from "@/types";
 import { ButtonLink } from "../button";
 
@@ -15,27 +15,15 @@ type ProjectPanelProps = {
 export const ProjectPanel = ({ item, index }: ProjectPanelProps) => {
   const t = useTranslations("projects");
   const panelRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!contentRef.current) return;
-
-    gsap.fromTo(
-      contentRef.current.children,
-      { x: -80, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        stagger: 0.25,
-        ease: "none",
-        scrollTrigger: {
-          trigger: panelRef.current,
-          start: "top 75%",
-          end: "top top",
-          scrub: true,
-        },
-      },
-    );
+  const contentRef = useScrollReveal<HTMLDivElement>({
+    triggerRef: panelRef,
+    animateChildren: true,
+    x: -80,
+    stagger: 0.25,
+    ease: "none",
+    start: "top 75%",
+    end: "top top",
+    scrub: true,
   });
 
   return (

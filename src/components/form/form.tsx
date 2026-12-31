@@ -1,36 +1,39 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button, Card } from "@/components";
 
-type FormResult = {
-  message: string;
-  success: boolean;
-} | null;
+type FormStatus = "sending" | "sent" | "error" | null;
 
 export const Form = () => {
-  const [result, setResult] = useState<FormResult>(null);
+  const t = useTranslations("contact");
+  const [status, setStatus] = useState<FormStatus>(null);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setResult({ message: "Sending...", success: true });
+    setStatus("sending");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
     formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (data.success) {
-      setResult({ message: "Form Submitted Successfully", success: true });
-      form.reset();
-    } else {
-      setResult({ message: "Error", success: false });
+      if (data.success) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
     }
   };
 
@@ -40,58 +43,42 @@ export const Form = () => {
         <input type="hidden" name="subject" value="Portfolio" />
 
         <div>
-          <label htmlFor="enter_name">
-            Enter Your Name
-          </label>
+          <label htmlFor="enter_name">{t("name")}</label>
           <input
             type="text"
             name="enter_name"
             id="enter_name"
-            placeholder="Your name"
+            placeholder={t("namePh")}
             required
           />
         </div>
 
         <div>
-          <label htmlFor="enter_email">
-            Enter Your Email
-          </label>
+          <label htmlFor="enter_email">{t("email")}</label>
           <input
             type="email"
             name="enter_email"
             id="enter_email"
-            placeholder="you@example.com"
+            placeholder={t("emailPh")}
             required
           />
         </div>
 
         <div>
-          <label htmlFor="enter_text">
-            Enter Your Text
-          </label>
+          <label htmlFor="enter_text">{t("message")}</label>
           <textarea
             name="enter_text"
             id="enter_text"
-            placeholder="How can I help?"
+            placeholder={t("msgPh")}
             required
           />
         </div>
 
-        <Button
-          variant="send"
-          type="submit"
-          data-text="Send Message"
-        >
-          Send Message
+        <Button variant="send" type="submit" data-text={t("send")}>
+          {t("send")}
         </Button>
 
-        {result && (
-          <span
-            role="status"
-          >
-            {result.message}
-          </span>
-        )}
+        {status && <span role="status">{t(status)}</span>}
       </form>
     </Card>
   );

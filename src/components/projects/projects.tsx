@@ -3,61 +3,14 @@
 import Image from "next/image";
 import Splash from "@/assets/img/tag.png";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useScrollReveal } from "@/hooks";
 import { projectsInfo } from "./projects-info";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { ProjectsLoop } from "./projects-loop";
-import { Down } from "@/assets/img/icons";
+import { ScrollDown } from "../scroll-down";
 
 const Projects = () => {
   const t = useTranslations("projects");
-  const sectionTitleRef = useRef<HTMLHeadingElement>(null);
-  const iconsRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const icons = iconsRef.current?.children;
-    if (!icons) return;
-
-    gsap.fromTo(
-      sectionTitleRef.current,
-      { x: -70, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        ease: "power3.inOut",
-        scrollTrigger: {
-          trigger: sectionTitleRef.current,
-          start: "top 90%",
-          end: "top 50%",
-          scrub: 2.5,
-        },
-      },
-    );
-
-    gsap
-      .timeline({ repeat: -1, repeatDelay: 0.6 })
-      .fromTo(
-        icons,
-        { y: -40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          stagger: { each: 0.25, from: "end" },
-        },
-      )
-      .to(
-        icons,
-        {
-          opacity: 0,
-          duration: 0.4,
-          ease: "power1.in",
-          stagger: { each: 0.2, from: "end" },
-        },
-        "+=0.4",
-      );
-  });
+  const sectionTitleRef = useScrollReveal<HTMLHeadingElement>();
 
   return (
     <main>
@@ -78,14 +31,7 @@ const Projects = () => {
         >
           {t("title")}
         </h2>
-        <div
-          ref={iconsRef}
-          aria-hidden="true"
-          className="flex flex-col items-center"
-        >
-          <Down className="size-20" />
-          <Down className="-mt-10 size-20" />
-        </div>
+        <ScrollDown />
       </div>
       <ProjectsLoop projects={projectsInfo} />
     </main>

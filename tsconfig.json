@@ -21,9 +21,10 @@
     "paths": {
       "@/*": ["./src/*"],
       "@/assets": ["./src/assets"],
-      "@/hooks/*": ["./src/app/hooks/*"],
-      "@/types": ["./src/components/type.ts"],
-      "@/lib/*": ["./src/components/lib/*"]
+      "@/hooks": ["./src/hooks"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/types": ["./src/types"],
+      "@/lib/*": ["./src/lib/*"]
     }
   },
   "include": [

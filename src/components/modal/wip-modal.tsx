@@ -78,7 +78,7 @@ export const WipModal = () => {
         },
       );
     },
-    { dependencies: [isOpen] },
+    { scope: overlayRef, dependencies: [isOpen] },
   );
 
   useEffect(() => {

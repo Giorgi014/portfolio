@@ -1,20 +1,25 @@
-import { StaticImageData } from "next/image";
-import { ComponentProps, ReactNode } from "react";
+import type { StaticImageData } from "next/image";
+import type {
+  ButtonHTMLAttributes,
+  ComponentProps,
+  ReactNode,
+  RefObject,
+} from "react";
 
-// HEADER TYPE
-export type headerType = {
+// Header Type
+export type HeaderType = {
   id: number;
   key: string;
   href: string;
 };
 
 // Button Props
-export type buttonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "default" | "read_more" | "send" | "filter";
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
-// Icon PROPS
+// Icon Props
 export type IconProps = ComponentProps<"svg"> & {
   size?: number | string;
   color?: string;
@@ -22,7 +27,7 @@ export type IconProps = ComponentProps<"svg"> & {
 
 // Card Props
 export type CardProps = ComponentProps<"div"> & {
-  children: React.ReactNode;
+  children: ReactNode;
   variant?: "form" | "link" | "project";
   onClick?: () => void;
 };
@@ -42,7 +47,7 @@ export type BurgerMenuProps = {
   onToggle: () => void;
 };
 
-// Project Type
+// Project Types
 export type ProjectCategory =
   | "web"
   | "game"
@@ -52,7 +57,6 @@ export type ProjectCategory =
 
 export type CategoryKey = "all" | ProjectCategory;
 
-// Project Type
 export type ProjectType = {
   id: number;
   img: StaticImageData | string;
@@ -63,18 +67,17 @@ export type ProjectType = {
   src: string;
 };
 
-// Category Type
 export type CategoryType = {
   id: number;
   category: CategoryKey;
 };
 
-// Categories Props
 export type CategoriesProps = {
   activeCategory: CategoryKey;
   onCategoryChange: (category: CategoryKey) => void;
 };
 
+// Timeline Types
 export type TimelineVariant = "experience" | "education";
 
 export type TimelineEntry = {
@@ -92,4 +95,44 @@ export type TimelineProps = {
 
 export type TimelineSectionProps = {
   variant?: TimelineVariant;
+};
+
+// Hero Types
+export type HeroAction = {
+  label: string;
+  href: string;
+  variant?: ButtonProps["variant"];
+};
+
+export type HeroContentProps = {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  actions?: HeroAction[];
+  centered?: boolean;
+};
+
+export type HeroProps = Omit<HeroContentProps, "centered"> & {
+  media?: ReactNode;
+  bottom?: ReactNode;
+  className?: string;
+};
+
+export type ProfileImageProps = {
+  src?: StaticImageData | string;
+  alt?: string;
+  className?: string;
+};
+
+// GSAP Hook Options
+export type ScrollRevealOptions = {
+  x?: number;
+  y?: number;
+  stagger?: number;
+  ease?: string;
+  start?: string;
+  end?: string;
+  scrub?: boolean | number;
+  animateChildren?: boolean;
+  triggerRef?: RefObject<HTMLElement | null>;
 };

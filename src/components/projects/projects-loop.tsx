@@ -1,4 +1,4 @@
-import type { ProjectType } from "../type";
+import type { ProjectType } from "@/types";
 import { ProjectPanel } from "./projects-panel";
 
 export const ProjectsLoop = ({ projects }: { projects: ProjectType[] }) => (

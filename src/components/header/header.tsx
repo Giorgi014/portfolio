@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
-import { usePathname } from "next/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { FiMenu, FiX } from "react-icons/fi";
 import { navigation } from "./navigation";
 
@@ -11,8 +10,7 @@ export const Header = () => {
   const t = useTranslations("nav");
   const locale = useLocale();
   const router = useRouter();
-  const rawPathname = usePathname();
-  const pathname = rawPathname.replace(`/${locale}`, "") || "/";
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
 
@@ -54,10 +52,11 @@ export const Header = () => {
       }`}
     >
       <Link href="/">
-        <h2 className="font-league-spartan-bold text-2xl">Giorgi014</h2>
+        <span className="font-league-spartan-bold text-2xl">Giorgi014</span>
       </Link>
       <nav
-        aria-label="Primary navigation"
+        id="primary-navigation"
+        aria-label={t("ariaLabel")}
         className={`${menuOpen ? "flex" : "hidden"} fixed inset-0 z-20 h-dvh w-screen flex-col items-center justify-center gap-8 overflow-y-auto max-[768px]:bg-(image:--header-background) p-5 font-league-spartan-medium text-[20px] min-[769px]:static min-[769px]:inset-auto min-[769px]:mt-0 min-[769px]:flex min-[769px]:h-auto min-[769px]:w-full min-[769px]:flex-row min-[769px]:justify-between min-[769px]:gap-5 min-[769px]:overflow-visible min-[769px]:bg-transparent min-[769px]:p-0`}
       >
         <ul className="flex w-full flex-col items-center justify-center gap-5 min-[769px]:flex-row">
@@ -92,7 +91,7 @@ export const Header = () => {
         type="button"
         className="relative z-30 min-[769px]:hidden cursor-pointer"
         onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+        aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
         aria-expanded={menuOpen}
         aria-controls="primary-navigation"
       >

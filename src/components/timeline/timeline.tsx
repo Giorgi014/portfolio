@@ -1,6 +1,7 @@
 "use client";
 
 import { gsap, useGSAP } from "@/lib/gsap";
+import { useScrollReveal } from "@/hooks";
 import { useLocale } from "next-intl";
 import { useRef } from "react";
 import type { TimelineProps } from "@/types";
@@ -11,26 +12,10 @@ export const Timeline = ({ title, items }: TimelineProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
-  const sectionTitleRef = useRef<HTMLHeadingElement>(null);
+  const sectionTitleRef = useScrollReveal<HTMLHeadingElement>();
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        sectionTitleRef.current,
-        { x: -70, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: sectionTitleRef.current,
-            start: "top 90%",
-            end: "top 50%",
-            scrub: 2.5,
-          },
-        },
-      );
-
       gsap.fromTo(
         lineRef.current,
         { scaleY: 0, transformOrigin: "top center" },
