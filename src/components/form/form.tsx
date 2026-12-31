@@ -1,10 +1,17 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Card } from "@/components";
+import { Button } from "@/components/button";
+import { Card } from "@/components/card";
 
 type FormStatus = "sending" | "sent" | "error" | null;
+
+const fieldClassName =
+  "mt-2.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 font-league-spartan-regular text-base text-white placeholder:text-dim-grey outline-none transition-colors duration-200 focus:border-white/60 focus:bg-white/[0.08]";
+
+const labelClassName =
+  "block font-league-spartan-semi-bold text-xs tracking-[0.22em] uppercase text-dark-grey";
 
 export const Form = () => {
   const t = useTranslations("contact");
@@ -37,48 +44,84 @@ export const Form = () => {
     }
   };
 
+  const isSending = status === "sending";
+
   return (
     <Card variant="form">
-      <form onSubmit={onSubmit}>
+      <p className="mb-6 font-league-spartan-semi-bold text-xs tracking-[0.24em] uppercase text-dark-grey">
+        {t("formHeader")}
+      </p>
+
+      <form onSubmit={onSubmit} className="flex flex-col gap-5">
         <input type="hidden" name="subject" value="Portfolio" />
 
         <div>
-          <label htmlFor="enter_name">{t("name")}</label>
+          <label htmlFor="enter_name" className={labelClassName}>
+            {t("name")}
+          </label>
           <input
             type="text"
             name="enter_name"
             id="enter_name"
             placeholder={t("namePh")}
             required
+            className={fieldClassName}
           />
         </div>
 
         <div>
-          <label htmlFor="enter_email">{t("email")}</label>
+          <label htmlFor="enter_email" className={labelClassName}>
+            {t("email")}
+          </label>
           <input
             type="email"
             name="enter_email"
             id="enter_email"
             placeholder={t("emailPh")}
             required
+            className={fieldClassName}
           />
         </div>
 
         <div>
-          <label htmlFor="enter_text">{t("message")}</label>
+          <label htmlFor="enter_text" className={labelClassName}>
+            {t("message")}
+          </label>
           <textarea
             name="enter_text"
             id="enter_text"
+            rows={5}
             placeholder={t("msgPh")}
             required
+            className={`${fieldClassName} min-h-36 resize-y`}
           />
         </div>
 
-        <Button variant="send" type="submit" data-text={t("send")}>
-          {t("send")}
-        </Button>
+        <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Button
+            variant="send"
+            type="submit"
+            disabled={isSending}
+            data-text={t("send")}
+            className="w-full sm:w-auto sm:min-w-52"
+          >
+            {isSending ? t("sending") : t("send")}
+          </Button>
 
-        {status && <span role="status">{t(status)}</span>}
+          {status && status !== "sending" && (
+            <span
+              role="status"
+              aria-live="polite"
+              className={`rounded-xl border px-4 py-2.5 font-league-spartan-medium text-sm ${
+                status === "error"
+                  ? "border-red/40 bg-red/10 text-red"
+                  : "border-white/25 bg-white/10 text-white"
+              }`}
+            >
+              {t(status)}
+            </span>
+          )}
+        </div>
       </form>
     </Card>
   );

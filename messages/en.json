@@ -41,6 +41,7 @@
     "email": "Email",
     "emailPh": "you@example.com",
     "error": "Something went wrong. Please try again.",
+    "formHeader": "// Direct Message",
     "message": "Message",
     "msgPh": "How can I help?",
     "name": "Name",
