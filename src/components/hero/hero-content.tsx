@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/button";
+import { ButtonLink } from "@/components/ui";
 import type { HeroContentProps } from "@/types";
 
 export const HeroContent = ({

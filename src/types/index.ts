@@ -2,8 +2,10 @@ import type { StaticImageData } from "next/image";
 import type {
   ButtonHTMLAttributes,
   ComponentProps,
+  InputHTMLAttributes,
   ReactNode,
   RefObject,
+  TextareaHTMLAttributes,
 } from "react";
 
 // Header Type
@@ -135,4 +137,72 @@ export type ScrollRevealOptions = {
   scrub?: boolean | number;
   animateChildren?: boolean;
   triggerRef?: RefObject<HTMLElement | null>;
+};
+
+// Loader Types
+export type LoaderPhase = "visible" | "fading" | "hidden";
+
+export type LoaderSlice = {
+  id: number;
+  wrapperClass: string;
+  gradientClass?: string;
+};
+
+export type LoaderProps = {
+  autoHide?: boolean;
+  className?: string;
+};
+
+// Form Types
+export type FormStatus = "sending" | "sent" | "error" | "validationError" | null;
+
+export type ContactFieldLabelKey = "name" | "email" | "message";
+export type ContactFieldPlaceholderKey = "namePh" | "emailPh" | "msgPh";
+
+export type ContactFieldConfig =
+  | {
+      kind: "input";
+      id: string;
+      name: "name" | "email";
+      type: "text" | "email";
+      labelKey: ContactFieldLabelKey;
+      placeholderKey: ContactFieldPlaceholderKey;
+      autoComplete: string;
+      maxLength: number;
+    }
+  | {
+      kind: "textarea";
+      id: string;
+      name: "message";
+      rows: number;
+      labelKey: ContactFieldLabelKey;
+      placeholderKey: ContactFieldPlaceholderKey;
+      autoComplete: string;
+      maxLength: number;
+    };
+
+export type FormActionsProps = {
+  status: FormStatus;
+  isSending: boolean;
+  sendLabel: string;
+  sendingLabel: string;
+  statusMessage?: string;
+};
+
+// Input & Textarea Props
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+  label?: string;
+  wrapperClassName?: string;
+};
+
+export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label?: string;
+  wrapperClassName?: string;
+};
+
+// Badge Props
+export type BadgeProps = ComponentProps<"span"> & {
+  variant?: "status" | "modal" | "tag";
+  pulse?: boolean;
+  children: ReactNode;
 };

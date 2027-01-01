@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
-import { Loader, WipModal } from "@/components";
+import { WipModal } from "@/components/modal";
+import { Loader } from "@/components/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default async function RootLayout({
         >
           <div className="relative z-10">
             <NextIntlClientProvider>
-              <Loader />
+              <Loader autoHide />
               <WipModal />
               {children}
             </NextIntlClientProvider>

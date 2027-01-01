@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { useScrollReveal } from "@/hooks";
 import type { ProjectType } from "@/types";
-import { ButtonLink } from "../button";
+import { Badge, ButtonLink } from "@/components/ui";
 
 type ProjectPanelProps = {
   item: ProjectType;
@@ -57,12 +57,9 @@ export const ProjectPanel = ({ item, index }: ProjectPanelProps) => {
         {item.technologies.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {item.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-white/20 px-3 py-1 text-sm"
-              >
+              <Badge key={tech} variant="tag">
                 {tech}
-              </span>
+              </Badge>
             ))}
           </div>
         )}

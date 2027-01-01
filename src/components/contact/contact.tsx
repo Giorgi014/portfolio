@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Splash from "@/assets/img/tag.png";
 import { UpRightIcon } from "@/assets/img/icons";
-import { Card } from "@/components/card";
+import { Badge, Card } from "@/components/ui";
 import { Form } from "@/components/form";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { links } from "./data";
@@ -68,15 +68,7 @@ const Contact = () => {
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
         <div className="flex flex-col">
           <div data-contact-reveal>
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 backdrop-blur-sm">
-              <span className="relative flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-white" />
-              </span>
-              <span className="font-league-spartan-semi-bold text-xs tracking-[0.18em] uppercase text-dark-grey">
-                {aboutT("status")}
-              </span>
-            </div>
+            <Badge variant="status">{aboutT("status")}</Badge>
           </div>
 
           <h1

@@ -50,7 +50,8 @@
     "sending": "Sending...",
     "sent": "Message sent successfully!",
     "subtitle": "Have a project or question? Let's get in touch.",
-    "title": "Contact"
+    "title": "Contact",
+    "validationError": "Please fill in all fields properly."
   },
   "footer": {
     "rights": "All systems operational",
@@ -63,6 +64,9 @@
     "greeting": "Hi, I'm",
     "name": "Giorgi",
     "title": "FRONT-END DEVELOPER"
+  },
+  "loader": {
+    "label": "Loading..."
   },
   "main": {
     "about": "Hi, I'm Giorgi Gugunava, a Front-End Developer skilled in React, TypeScript, and modern web technologies. I build responsive, user-focused interfaces and enjoy turning ideas into clear and interactive experiences. I focus on writing clean, maintainable code and creating interfaces that feel intuitive and polished.",

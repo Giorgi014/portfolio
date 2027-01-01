@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CloseIcon } from "@/assets/img/icons";
-import { Button } from "@/components/button";
+import { Badge, Button } from "@/components/ui";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const STORAGE_KEY = "portfolio_wip_modal_dismissed";
@@ -118,15 +118,7 @@ export const WipModal = () => {
         className="relative w-full max-w-lg rounded-3xl border border-white/15 bg-[linear-gradient(145deg,#1c1c1c_0%,#0e0e0e_55%,#050505_100%)] p-6 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_60px_-12px_rgba(0,0,0,0.9)] sm:p-8"
       >
         <div className="flex items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-white" />
-            </span>
-            <span className="font-league-spartan-semi-bold text-xs tracking-[0.2em] uppercase text-white/90">
-              {t("badge")}
-            </span>
-          </div>
+          <Badge variant="modal">{t("badge")}</Badge>
 
           <button
             type="button"

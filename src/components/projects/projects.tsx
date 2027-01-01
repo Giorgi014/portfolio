@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useScrollReveal } from "@/hooks";
 import { projectsInfo } from "./projects-info";
 import { ProjectsLoop } from "./projects-loop";
-import { ScrollDown } from "../scroll-down";
+import { ScrollDown } from "@/components/ui";
 
 const Projects = () => {
   const t = useTranslations("projects");

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Splash from "@/assets/img/tag.png";
 import { Hero, ProfileImage } from "@/components/hero";
-import { ScrollDown } from "@/components/scroll-down";
+import { ScrollDown } from "@/components/ui";
 import { Skills } from "../skills";
 import { TimelineSection } from "../timeline";
 

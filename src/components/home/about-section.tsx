@@ -4,7 +4,7 @@ import Image from "next/image";
 import Splash from "@/assets/img/tag.png";
 import { Skills } from "../skills";
 import { TimelineSection } from "../timeline";
-import { ScrollDown } from "../scroll-down";
+import { ScrollDown } from "@/components/ui";
 import { useScrollReveal } from "@/hooks";
 import { useTranslations } from "next-intl";
 import { projectsInfo } from "../projects";
