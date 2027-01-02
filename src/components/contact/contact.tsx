@@ -52,7 +52,7 @@ const Contact = () => {
   return (
     <main
       ref={containerRef}
-      className="relative isolate flex min-h-svh w-full items-center overflow-hidden bg-black bg-(image:--hero-background) px-5 pt-32 pb-20 text-white sm:px-8 md:pt-36 lg:pt-40"
+      className="relative isolate flex min-h-svh w-full items-center overflow-hidden bg-black bg-(image:--hero-background) px-5 pt-32 pb-32 text-white sm:px-8 md:pt-36 lg:pt-40"
     >
       <div
         aria-hidden="true"

@@ -10,7 +10,7 @@ export const About = () => {
   const t = useTranslations("main");
 
   return (
-    <main className="relative z-0 w-full bg-white pb-15 [clip-path:inset(0)]">
+    <main className="relative z-0 w-full bg-white pb-24 [clip-path:inset(0)]">
       <Hero
         title={t("name")}
         subtitle={t("profession")}

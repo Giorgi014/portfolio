@@ -54,8 +54,18 @@
     "validationError": "Please fill in all fields properly."
   },
   "footer": {
+    "backToTop": "Back to top",
+    "bio": "Front-End Developer crafting responsive, interactive interfaces with React, TypeScript, and Next.js.",
+    "cta": "Get in Touch",
+    "ctaProjects": "View Projects",
+    "heading": "Let's Build Together",
+    "location": "Based in Georgia",
+    "navAriaLabel": "Footer navigation",
+    "navLabel": "// Navigation",
     "rights": "All systems operational",
-    "status": "SYSTEM ONLINE"
+    "socialsLabel": "// Connect",
+    "status": "SYSTEM ONLINE",
+    "subtitle": "Open to front-end opportunities, freelance projects, and creative collaborations."
   },
   "hero": {
     "bio": "I'm a Front-End Developer skilled in React, TypeScript, and modern web technologies. I build responsive, user-focused interfaces and enjoy turning ideas into clear and interactive experiences. I focus on writing clean, maintainable code and creating interfaces that feel intuitive and polished.",

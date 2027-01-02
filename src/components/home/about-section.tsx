@@ -15,7 +15,7 @@ export const AboutSection = () => {
   const sectionTitleRef = useScrollReveal<HTMLHeadingElement>();
 
   return (
-    <article className="relative z-0 -mt-12.5 w-full bg-white pb-15 pt-27.5 [clip-path:inset(0)]">
+    <article className="relative z-0 -mt-12.5 w-full bg-white pt-27.5 [clip-path:inset(0)]">
       <Image
         src={Splash}
         alt=""

@@ -206,3 +206,41 @@ export type BadgeProps = ComponentProps<"span"> & {
   pulse?: boolean;
   children: ReactNode;
 };
+
+// Footer Types
+export type FooterShellProps = {
+  children: ReactNode;
+};
+
+export type FooterCtaProps = {
+  heading: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaProjectsLabel: string;
+};
+
+export type FooterBrandProps = {
+  bio: string;
+  location: string;
+};
+
+export type FooterNavItem = {
+  key: string;
+  href: string;
+  label: string;
+};
+
+export type FooterNavProps = {
+  ariaLabel: string;
+  label: string;
+  items: FooterNavItem[];
+};
+
+export type FooterSocialsProps = {
+  label: string;
+};
+
+export type FooterBottomProps = {
+  rights: string;
+  backToTopLabel: string;
+};
